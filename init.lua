@@ -39,13 +39,13 @@ require('lazy').setup({
   {'hrsh7th/cmp-nvim-lsp'},
   {'hrsh7th/nvim-cmp'},
   { "rose-pine/neovim", name = "rose-pine" },
-  {'MeanderingProgrammer/render-markdown.nvim',
-    dependencies = { 'nvim-treesitter/nvim-treesitter', 'echasnovski/mini.nvim' }, -- if you use the mini.nvim suite
-    -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'echasnovski/mini.icons' }, -- if you use standalone mini plugins
-    -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
-    ---@module 'render-markdown'
-    ---@type render.md.UserConfig
-    opts = {},},
+--{'MeanderingProgrammer/render-markdown.nvim',
+--  dependencies = { 'nvim-treesitter/nvim-treesitter', 'echasnovski/mini.nvim' }, -- if you use the mini.nvim suite
+--    -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'echasnovski/mini.icons' }, -- if you use standalone mini plugins
+--    -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
+--    ---@module 'render-markdown'
+--    ---@type render.md.UserConfig
+--    opts = {},},
 {"nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     config = function () 
@@ -107,6 +107,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
+
+
+
+
+
 require('mason').setup({})
 require('mason-lspconfig').setup({
   handlers = {
@@ -148,8 +153,9 @@ cmp.setup({
 
 
 
-
-
+local clangd = require('lsp.clangd')
+vim.lsp.config('clangd', clangd)
+vim.lsp.enable("clangd")
 
 
 -- Oil File:
